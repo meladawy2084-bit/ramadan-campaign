@@ -1,183 +1,549 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>مؤشر حملة شنطة رمضان</title>
-<style>
-  :root {
-    --primary-color: #2e7d32;
-    --secondary-color: #f57c00;
-    --messenger-blue: #0084ff;
-  }
-  body { 
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-    background-color: #f4f4f4; 
-    margin: 0; 
-    padding: 15px; /* قللت الهوامش شوية للموبايل */
-    display: flex; 
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    box-sizing: border-box;
-  }
-  .main-card {
-    background: white;
-    width: 100%;
-    max-width: 100%; /* شلت القيد على العرض عشان يملى الشاشة */
-    border-radius: 20px;
-    padding: 30px 20px; /* كبرت الـ padding الداخلي */
-    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-    border-top: 10px solid var(--primary-color);
-    box-sizing: border-box;
-  }
-  .header { text-align: center; margin-bottom: 35px; }
-  .header h1 { color: var(--primary-color); margin: 0; font-size: 28px; /* تكبير العنوان */ font-weight: 800; }
-  .header p { color: #555; margin-top: 10px; font-size: 16px; /* تكبير النص الفرعي */ }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سفرة رمضان 2027 مع عائلتي | جمعية عائلتي مصر الخيرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-900: #0b3d2e;
+      --emerald-700: #146c43;
+      --emerald-500: #198754;
+      --gold-500: #d4a024;
+      --gold-400: #eab842;
+      --gold-100: #fdf5df;
+      --cream-bg: #faf7f0;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-soft: #e7e2d5;
+      --messenger-blue: #0084ff;
+    }
 
-  /* تنسيق العدادات */
-  .progress-section { margin-bottom: 35px; }
-  .label-group { display: flex; justify-content: space-between; margin-bottom: 12px; font-weight: bold; font-size: 16px; /* تكبير العناوين */ }
-  .target-label { color: #777; font-weight: normal; font-size: 14px; }
-  
-  .progress-bg { 
-    background: #e0e0e0; 
-    border-radius: 50px; 
-    height: 35px; /* تكبير ارتفاع العداد */
-    width: 100%; 
-    overflow: hidden; 
-    position: relative;
-    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
-  }
-  .progress-fill { 
-    height: 100%; 
-    border-radius: 50px; 
-    transition: width 1.5s cubic-bezier(0.1, 0, 0.2, 1); 
-    display: flex; 
-    align-items: center; 
-    justify-content: center; 
-    color: white; 
-    font-size: 14px; /* تكبير نسبة الإنجاز داخل العداد */
-    font-weight: bold;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
-  }
-  .fill-money { background: linear-gradient(90deg, #4caf50, #2e7d32); }
-  .fill-bags { background: linear-gradient(90deg, #ff9800, #f57c00); }
+    * {
+      box-sizing: border-box;
+    }
 
-  .current-stats { font-size: 18px; /* تكبير رقم المحصل */ margin-top: 12px; font-weight: bold; }
-  
-  /* Loading Spinner */
-  .loader { border: 4px solid #f3f3f3; border-top: 4px solid var(--primary-color); border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 30px auto; display: block; }
-  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: radial-gradient(circle at top center, #f3ead3 0%, var(--cream-bg) 45%, #f5f1e6 100%);
+      color: var(--text-main);
+      margin: 0;
+      padding: 18px 12px 32px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
 
-  .btn-messenger {
-    display: flex; align-items: center; justify-content: center;
-    background-color: var(--messenger-blue); color: white; text-decoration: none;
-    padding: 16px; /* تكبير الزر */
-    border-radius: 15px; font-weight: bold; font-size: 18px; /* تكبير خط الزر */
-    margin-top: 25px;
-    transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0, 132, 255, 0.4);
-  }
-  .btn-messenger:hover { background-color: #0073e6; transform: translateY(-3px); }
-  .messenger-icon { margin-left: 12px; width: 26px; filter: brightness(0) invert(1); }
-  .footer-info { text-align: center; margin-top: 25px; font-size: 0.9rem; color: #999; border-top: 1px solid #eee; padding-top: 20px; }
-</style>
+    .main-card {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 720px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(11, 61, 46, 0.12);
+      border: 1px solid var(--border-soft);
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-700) 100%);
+      color: #ffffff;
+      padding: 28px 20px 26px;
+      text-align: center;
+      position: relative;
+      border-bottom: 5px solid var(--gold-500);
+    }
+
+    .brand-logo {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--gold-400);
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      margin-bottom: 10px;
+    }
+
+    .campaign-pill {
+      display: inline-block;
+      background: rgba(212, 160, 36, 0.2);
+      color: var(--gold-400);
+      border: 1px solid rgba(234, 184, 66, 0.5);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin: 10px auto 0;
+      max-width: 540px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #e6f2ed;
+    }
+
+    .content {
+      padding: 24px 20px;
+    }
+
+    /* Loader */
+    .loader {
+      border: 4px solid #f0ece1;
+      border-top: 4px solid var(--emerald-700);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      animation: spin 0.9s linear infinite;
+      margin: 28px auto;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-box {
+      background: var(--cream-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .kpi-box.highlight {
+      background: var(--gold-100);
+      border-color: rgba(212, 160, 36, 0.45);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--emerald-900);
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Progress Bars */
+    .progress-section {
+      margin-bottom: 20px;
+    }
+
+    .label-group {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .target-label {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .progress-bg {
+      background: #ebe6d9;
+      border-radius: 999px;
+      height: 30px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      min-width: 42px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    .fill-money {
+      background: linear-gradient(90deg, var(--emerald-500), var(--emerald-900));
+    }
+
+    .fill-bags {
+      background: linear-gradient(90deg, var(--gold-400), var(--gold-500));
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--emerald-900);
+      margin: 26px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Tiers */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .tier-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tier-card.featured {
+      border-color: var(--emerald-700);
+      background: #f2f9f5;
+    }
+
+    .tier-name {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+
+    .tier-price {
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--emerald-700);
+      white-space: nowrap;
+    }
+
+    /* Bag Items */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .item-chip {
+      background: var(--cream-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .item-qty {
+      color: var(--emerald-700);
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+
+    /* CTA */
+    .btn-messenger {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #0099ff, var(--messenger-blue));
+      color: #ffffff;
+      text-decoration: none;
+      padding: 15px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 17px;
+      margin-top: 24px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0, 132, 255, 0.3);
+    }
+
+    .btn-messenger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 132, 255, 0.38);
+    }
+
+    .messenger-icon {
+      width: 24px;
+      filter: brightness(0) invert(1);
+    }
+
+    /* Branches */
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .branch-card {
+      background: #fafafa;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    .branch-card strong {
+      color: var(--emerald-900);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+
+    .branch-card a {
+      color: var(--emerald-700);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .footer-info {
+      text-align: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .sheet-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 23px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .tiers-grid { grid-template-columns: 1fr; }
+      .items-grid { grid-template-columns: repeat(2, 1fr); }
+      .branches-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
-<div class="main-card" id="card-content">
-  <div class="header">
-    <h1>🌙 حملة شنطة رمضان 2026</h1>
-    <p>جمعية عائلتي مصر الخيرية (فرع بنها وقنا)</p>
+<div class="main-card">
+  <div class="hero">
+    <img src="logo_3a2elaty.jpg" alt="شعار جمعية عائلتي مصر الخيرية" class="brand-logo" />
+    <div><span class="campaign-pill">🌙 حملة رمضان 2027 • جمعية عائلتي مصر الخيرية</span></div>
+    <h1>سفرة رمضان 2027 مع عائلتي</h1>
+    <p>هدفنا نوصل الخير لـ <strong>700 أسرة</strong> في <strong>بنها وقنا</strong>.. شارك بسهمك وكن سبب في فرحة بيت وعزّة أسرة</p>
   </div>
-  
-  <div id="loading-spinner" class="loader"></div>
 
-  <div id="dashboard" style="display:none;">
+  <div class="content">
+    <div id="loading-spinner" class="loader"></div>
+
+    <div id="dashboard" style="display: none;">
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">إجمالي التبرعات</div>
+          <div class="kpi-value" id="txt-money">0</div>
+          <div class="kpi-sub">من <span id="lbl-target-money">490,000</span> ج.م</div>
+        </div>
+        <div class="kpi-box highlight">
+          <div class="kpi-label">الشنط المكتملة</div>
+          <div class="kpi-value" id="txt-bags">0</div>
+          <div class="kpi-sub">من أصل <span id="lbl-target-bags">700</span> شنطة</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">متبقي للهدف</div>
+          <div class="kpi-value" id="txt-remaining-bags">700</div>
+          <div class="kpi-sub">شنطة في انتظار دعمكم</div>
+        </div>
+      </div>
+
       <div class="progress-section">
         <div class="label-group">
-          <span>💰 إجمالي التبرعات المالية</span>
-          <span class="target-label">الهدف: <span id="lbl-target-money">...</span> ج.م</span>
+          <span>💰 نسبة التمويل المالي</span>
+          <span class="target-label">قيمة الشنطة: <span id="lbl-bag-price">700</span> ج.م</span>
         </div>
         <div class="progress-bg">
           <div id="bar-money" class="progress-fill fill-money" style="width: 0%;">0%</div>
         </div>
-        <div class="current-stats" style="color: var(--primary-color);">
-          تم جمع: <span id="txt-money">0</span> ج.م
-        </div>
       </div>
 
       <div class="progress-section">
         <div class="label-group">
-          <span>📦 عدد الشنط المكتملة</span>
-          <span class="target-label">الهدف: <span id="lbl-target-bags">...</span> شنطة</span>
+          <span>📦 إنجاز تجهيز الشنط</span>
+          <span class="target-label">الهدف: 700 أسرة (بنها وقنا)</span>
         </div>
         <div class="progress-bg">
           <div id="bar-bags" class="progress-fill fill-bags" style="width: 0%;">0%</div>
         </div>
-        <div class="current-stats" style="color: var(--secondary-color);">
-          تم تجهيز: <span id="txt-bags">0</span> شنطة
+      </div>
+
+      <div id="sheet-note" class="sheet-note">يتم عرض القيم الافتراضية للحملة لحين تحديث جدول البيانات.</div>
+
+      <div class="section-title">🤝 خيارات المساهمة في الحملة</div>
+      <div class="tiers-grid">
+        <div class="tier-card featured">
+          <span class="tier-name">شنطة رمضان كاملة</span>
+          <span class="tier-price">700 ج.م</span>
+        </div>
+        <div class="tier-card">
+          <span class="tier-name">نصف شنطة رمضان</span>
+          <span class="tier-price">350 ج.م</span>
+        </div>
+        <div class="tier-card">
+          <span class="tier-name">سهم مشاركة (ربع شنطة)</span>
+          <span class="tier-price">175 ج.م</span>
+        </div>
+        <div class="tier-card">
+          <span class="tier-name">مساهمة مفتوحة</span>
+          <span class="tier-price">أي مبلغ حسب الاستطاعة</span>
         </div>
       </div>
 
-      <a href="https://m.me/a2elaty" class="btn-messenger" target="_blank">
-        تواصل معنا عبر ماسينجر للتفاصيل
-        <img class="messenger-icon" src="https://upload.wikimedia.org/wikipedia/commons/b/be/Facebook_Messenger_logo_2020.svg" alt="messenger">
-      </a>
-  </div>
+      <div class="section-title">🛒 مكونات الشنطة (12 صنفاً أساسياً)</div>
+      <div class="items-grid">
+        <div class="item-chip"><span>أرز</span><span class="item-qty">5 كجم</span></div>
+        <div class="item-chip"><span>مكرونة</span><span class="item-qty">5 كجم</span></div>
+        <div class="item-chip"><span>سكر</span><span class="item-qty">2 كجم</span></div>
+        <div class="item-chip"><span>زيت</span><span class="item-qty">2 زجاجة</span></div>
+        <div class="item-chip"><span>دقيق</span><span class="item-qty">2 كجم</span></div>
+        <div class="item-chip"><span>فاصوليا</span><span class="item-qty">1 كجم</span></div>
+        <div class="item-chip"><span>لوبيا</span><span class="item-qty">1 كجم</span></div>
+        <div class="item-chip"><span>عدس</span><span class="item-qty">1 كجم</span></div>
+        <div class="item-chip"><span>جبنة</span><span class="item-qty">1 علبة</span></div>
+        <div class="item-chip"><span>صلصة</span><span class="item-qty">1 كيس</span></div>
+        <div class="item-chip"><span>ملح</span><span class="item-qty">1 كيس</span></div>
+        <div class="item-chip"><span>شاي</span><span class="item-qty">1 باكو</span></div>
+      </div>
 
-  <div class="footer-info">
-    📍 بنها - قنا | شارك في الخير ولو بشنطة واحدة
+      <a href="https://m.me/a2elaty" class="btn-messenger" target="_blank" rel="noopener noreferrer">
+        تواصل معنا عبر ماسينجر للمساهمة
+        <img class="messenger-icon" src="https://upload.wikimedia.org/wikipedia/commons/b/be/Facebook_Messenger_logo_2020.svg" alt="Messenger" />
+      </a>
+
+      <div class="section-title">📍 عناوين وأرقام التواصل المعتمدة</div>
+      <div class="branches-grid">
+        <div class="branch-card">
+          <strong>المقر الرئيسي (فرع بنها)</strong>
+          القليوبية – بنها – طريق الرملة – أمام مدرسة الثورة الابتدائية – عزبة الزراعة<br />
+          📱 موبايل: <a href="tel:01210152698">01210152698</a><br />
+          ☎️ أرضي: <a href="tel:0133267117">0133267117</a>
+        </div>
+        <div class="branch-card">
+          <strong>فرع قنا (فرشوط)</strong>
+          قنا – قرية حاجر الدهسة – فرشوط<br />
+          📱 موبايل: <a href="tel:01055872927">01055872927</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-info">
+      جمعية عائلتي مصر الخيرية | الدال على الخير كفاعله 💛
+    </div>
   </div>
 </div>
 
 <script>
-  // ============================================================
-  // ضع رابط ملف الـ CSV هنا بين علامتي التنصيص
-  const sheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSQnUkTf-4CS0pZVV5sehLY_XHVv_bA4zOEyYjzTRRKOctpLyhiQMfdJp10HN-vvKy0PlAhm1GeQRJi/pub?gid=0&single=true&output=csv"; 
-  // ============================================================
+  // رابط ملف البيانات (Google Sheets CSV)
+  const sheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSQnUkTf-4CS0pZVV5sehLY_XHVv_bA4zOEyYjzTRRKOctpLyhiQMfdJp10HN-vvKy0PlAhm1GeQRJi/pub?gid=0&single=true&output=csv";
+
+  const DEFAULT_TARGET_MONEY = 490000;
+  const DEFAULT_BAG_PRICE = 700;
+
+  function renderDashboard(collectedMoney, targetMoney, bagPrice, isFallback) {
+    const safeTarget = targetMoney > 0 ? targetMoney : DEFAULT_TARGET_MONEY;
+    const safeBagPrice = bagPrice > 0 ? bagPrice : DEFAULT_BAG_PRICE;
+    const safeCollected = Math.max(0, collectedMoney || 0);
+
+    const bagsTarget = Math.floor(safeTarget / safeBagPrice);
+    const bagsCollected = Math.floor(safeCollected / safeBagPrice);
+    const remainingBags = Math.max(0, bagsTarget - bagsCollected);
+
+    const rawPercent = (safeCollected / safeTarget) * 100;
+    const displayPercent = Math.min(100, rawPercent).toFixed(1);
+
+    document.getElementById('lbl-target-money').innerText = safeTarget.toLocaleString('en-US');
+    document.getElementById('lbl-target-bags').innerText = bagsTarget.toLocaleString('en-US');
+    document.getElementById('lbl-bag-price').innerText = safeBagPrice.toLocaleString('en-US');
+    document.getElementById('txt-money').innerText = safeCollected.toLocaleString('en-US');
+    document.getElementById('txt-bags').innerText = bagsCollected.toLocaleString('en-US');
+    document.getElementById('txt-remaining-bags').innerText = remainingBags.toLocaleString('en-US');
+
+    if (isFallback) {
+      document.getElementById('sheet-note').style.display = 'block';
+    }
+
+    document.getElementById('loading-spinner').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+
+    setTimeout(() => {
+      const barMoney = document.getElementById('bar-money');
+      const barBags = document.getElementById('bar-bags');
+      barMoney.style.width = displayPercent + '%';
+      barMoney.innerText = displayPercent + '%';
+      barBags.style.width = displayPercent + '%';
+      barBags.innerText = displayPercent + '%';
+    }, 120);
+  }
 
   fetch(sheetUrl)
-    .then(response => response.text())
-    .then(csvText => {
-      // تنظيف البيانات وقراءتها
-      const rows = csvText.split('\n');
-      const data = rows[0].split(',');
-
-      // تنظيف الأرقام
-      const collectedMoney = parseFloat(data[0].replace(/["\s]/g, ''));
-      const targetMoney = parseFloat(data[1].replace(/["\s]/g, ''));
-      const bagPrice = parseFloat(data[2].replace(/["\s]/g, ''));
-
-      // الحسابات
-      const bagsCollected = Math.floor(collectedMoney / bagPrice);
-      const bagsTarget = Math.floor(targetMoney / bagPrice);
-      
-      const moneyPercent = ((collectedMoney / targetMoney) * 100).toFixed(1);
-      
-      // تحديث الواجهة
-      document.getElementById('lbl-target-money').innerText = targetMoney.toLocaleString();
-      document.getElementById('lbl-target-bags').innerText = bagsTarget.toLocaleString();
-      document.getElementById('txt-money').innerText = collectedMoney.toLocaleString();
-      document.getElementById('txt-bags').innerText = bagsCollected.toLocaleString();
-
-      // إظهار المحتوى وإخفاء التحميل
-      document.getElementById('loading-spinner').style.display = 'none';
-      document.getElementById('dashboard').style.display = 'block';
-
-      // تحريك البار
-      setTimeout(() => {
-        document.getElementById('bar-money').style.width = moneyPercent + '%';
-        document.getElementById('bar-money').innerText = moneyPercent + '%';
-        document.getElementById('bar-bags').style.width = moneyPercent + '%'; 
-        document.getElementById('bar-bags').innerText = moneyPercent + '%';
-      }, 100);
-
+    .then(response => {
+      if (!response.ok) throw new Error('Network error');
+      return response.text();
     })
-    .catch(error => {
-      console.error('Error fetching data:', error);
-      document.getElementById('loading-spinner').style.display = 'none';
-      document.querySelector('.header').insertAdjacentHTML('beforeend', '<p style="color:red">عذراً، حدث خطأ في تحميل البيانات.</p>');
+    .then(csvText => {
+      const rows = csvText.trim().split('\n');
+      const data = rows[0].split(',');
+      const collectedMoney = parseFloat((data[0] || '0').replace(/["\s]/g, ''));
+      const targetMoney = parseFloat((data[1] || String(DEFAULT_TARGET_MONEY)).replace(/["\s]/g, ''));
+      const bagPrice = parseFloat((data[2] || String(DEFAULT_BAG_PRICE)).replace(/["\s]/g, ''));
+
+      if (Number.isNaN(collectedMoney) || Number.isNaN(targetMoney) || Number.isNaN(bagPrice)) {
+        throw new Error('Invalid CSV numbers');
+      }
+
+      renderDashboard(collectedMoney, targetMoney, bagPrice, false);
+    })
+    .catch(() => {
+      renderDashboard(0, DEFAULT_TARGET_MONEY, DEFAULT_BAG_PRICE, true);
     });
 </script>
 
